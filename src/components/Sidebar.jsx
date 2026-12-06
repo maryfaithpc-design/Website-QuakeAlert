@@ -26,6 +26,7 @@ function Sidebar() {
         <NavLink to="/alerts" className={linkClass}>Alerts</NavLink>
         <NavLink to="/reports" className={linkClass}>Reports</NavLink>
         <NavLink to="/subscription" className={linkClass}>Subscription</NavLink>
+        <NavLink to="/helloworld" className={linkClass}>Hello World</NavLink>
       </nav>
 
       <button className="logout" onClick={handleLogout}>

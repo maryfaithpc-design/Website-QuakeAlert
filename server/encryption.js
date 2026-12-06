@@ -2,7 +2,7 @@ const crypto = require("crypto");
 
 const algorithm = "aes-256-cbc";
 
-const encryptionKey = crypto
+const encryptionKey = crypto              //produce 32bytes(256 buits) of ooutput. AES-256 needs exactly 256 bits.
   .createHash("sha256")
   .update(process.env.ENCRYPTION_KEY)
   .digest();

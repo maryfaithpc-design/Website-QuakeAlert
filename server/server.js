@@ -421,6 +421,8 @@ app.post(
         });
       }
 
+      // call for encryption
+
       const hashedPassword =
         await bcrypt.hash(
           password,
@@ -490,6 +492,8 @@ app.post("/api/login", async (req, res) => {
       });
     }
 
+    // encryption for login
+    
     const passwordMatch = await bcrypt.compare(
       password,
       user.password
@@ -653,7 +657,8 @@ app.post(
   (req, res) => {
     const {
       vibration,
-      userId
+      userId,
+      deviceId: requestedDeviceId
     } = req.body;
 
     const numericVibration =
@@ -686,27 +691,50 @@ app.post(
       });
     }
 
-    const device =
-      db
-        .prepare(
-          `SELECT
-            device_id,
-            location,
-            sensor
-           FROM devices
-           WHERE user_id = ?
-           ORDER BY id ASC
-           LIMIT 1`
-        )
-        .get(
-          numericUserId
-        );
+    let device;
+
+    if (requestedDeviceId) {
+      // User asked for a specific device
+      device =
+        db
+          .prepare(
+            `SELECT
+              device_id,
+              location,
+              sensor
+             FROM devices
+             WHERE user_id = ?
+             AND device_id = ?`
+          )
+          .get(
+            numericUserId,
+            requestedDeviceId
+          );
+    } else {
+      // No device specified — use the first device (old behavior)
+      device =
+        db
+          .prepare(
+            `SELECT
+              device_id,
+              location,
+              sensor
+             FROM devices
+             WHERE user_id = ?
+             ORDER BY id ASC
+             LIMIT 1`
+          )
+          .get(
+            numericUserId
+          );
+    }
 
     if (!device) {
       return res.status(400).json({
         success: false,
-        message:
-          "Please add a device before sending sensor data."
+        message: requestedDeviceId
+          ? `Device ${requestedDeviceId} not found for this user.`
+          : "Please add a device before sending sensor data."
       });
     }
 

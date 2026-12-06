@@ -8,6 +8,7 @@ import Alerts from "./pages/Alerts";
 import Reports from "./pages/Reports";
 import Subscription from "./pages/Subscription";
 import MainLayout from "./components/MainLayout";
+import HelloWorld from "./pages/HelloWorld";
 
 function ProtectedRoute({ children }) {
   const loggedIn = localStorage.getItem("quakealertLoggedIn");
@@ -39,6 +40,7 @@ function App() {
           <Route path="/alerts" element={<Alerts />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/subscription" element={<Subscription />} />
+          <Route path="/helloworld" element={<HelloWorld />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

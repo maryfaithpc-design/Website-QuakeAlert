@@ -2004,4 +2004,14 @@ textarea:focus {
   .alert-item {
     flex-direction: column;
   }
+
+  .hello-world {
+    font-size: 20px;
+    font-family: "Barlow", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  }
 }
+
